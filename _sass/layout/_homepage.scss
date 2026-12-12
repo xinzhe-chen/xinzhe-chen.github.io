@@ -1,4 +1,4 @@
-/* Shared page frame. The template loads this sheet only on / and /comment/. */
+/* Shared page frame for the profile, comments and missing-page notice. */
 :root {
   color-scheme: light;
   --paper: #fcfcfa;
@@ -491,14 +491,37 @@ main {
 }
 .profile-visitor__map { width: 220px; max-width: 100%; }
 
-@media (max-width: 62rem) {
+/* Text-only zoom can change the body font without changing media queries.
+   Use the actual font size of each full-width container where supported. */
+.masthead, main { container-type: inline-size; }
+@mixin narrow-layout($limit) {
+  @container (max-width: #{$limit}) { @content; }
+  @supports not (container-type: inline-size) {
+    @media (max-width: $limit) { @content; }
+  }
+}
+@media (max-width: 56rem) {
+  :root { --header-height: 4rem; --recess: 1rem; }
+}
+@media (max-width: 44rem) {
+  :root {
+    --gutter: clamp(1rem, 5.2vw, 2rem);
+    --header-height: 3.75rem;
+  }
+  main { padding-top: clamp(1.625rem, 6vw, 2.25rem); }
+  .profile-footer { gap: 0 1rem; padding: 1rem 0 1.75rem; }
+}
+@media (max-width: 32rem) {
+  .profile-footer { justify-content: space-between; }
+  .profile-footer > span { flex-basis: 100%; }
+}
+@include narrow-layout(62em) {
   .site-nav { gap: 1rem; }
   .profile-links { gap: .25rem 1.125rem; }
   .email-label { display: inline; }
   .email-address { display: none; }
 }
-@media (max-width: 56rem) {
-  :root { --header-height: 4rem; --recess: 1rem; }
+@include narrow-layout(56em) {
   .site-nav { flex-wrap: wrap; row-gap: 0; }
   .site-nav__actions::before { display: none; }
   .site-nav__actions .site-nav__toggle { display: inline-grid; }
@@ -539,14 +562,11 @@ main {
   .paper-body { padding-right: 2.7rem; }
   .paper-details summary .icon { right: -.4rem; }
 }
-@media (max-width: 44rem) {
-  :root {
+@include narrow-layout(44em) {
+  main > section {
     --display: clamp(2.125rem, 10.5vw, 3.125rem);
     --section-title: clamp(1.59rem, 7vw, 1.9rem);
-    --gutter: clamp(1rem, 5.2vw, 2rem);
-    --header-height: 3.75rem;
   }
-  main { padding-top: clamp(1.625rem, 6vw, 2.25rem); }
   .site-nav__brand { gap: .48rem; font-size: 1.25rem; }
   .site-mark { width: 2rem; height: 2rem; }
   .profile-intro { grid-template-columns: minmax(0, 1fr) 25%; column-gap: 3%; }
@@ -594,7 +614,7 @@ main {
     grid-template-columns: 2.75rem minmax(0, 1fr);
     column-gap: .88rem;
     h3 { font-size: 1.15rem; line-height: 1.32; }
-    .entry-date { grid-column: 2; grid-row: 3; padding-top: .22rem; }
+    .entry-date { grid-column: 2; grid-row: 3; padding-top: .22rem; white-space: normal; }
   }
   .entry-emblem { width: 2.75rem; height: 2.75rem; padding: .25rem; }
   .entry-role { grid-row: 2; margin-top: .25rem; line-height: 1.45; font-size: .925rem; }
@@ -607,19 +627,16 @@ main {
     small { display: block; margin-top: .075rem; }
     small::before { display: none; }
   }
-  .profile-footer { gap: 0 1rem; padding: 1rem 0 1.75rem; }
 }
-@media (max-width: 32rem) {
+@include narrow-layout(32em) {
   .cv-full { display: none; }
   .cv-short { display: inline; }
   .profile-links {
     .cv-link { padding: 0 .72rem; }
     a { gap: .32rem; }
   }
-  .profile-footer { justify-content: space-between; }
-  .profile-footer > span { flex-basis: 100%; }
 }
-@media (max-width: 23rem) {
+@include narrow-layout(23em) {
   .profile-links { gap: .25rem; font-size: .825rem; }
   .profile-links .icon--mail, .cv-link .icon { display: none; }
   .profile-links .cv-link { padding: 0 .8rem; }
@@ -627,6 +644,32 @@ main {
   .honors-list li { flex-direction: column; }
   .honors-list small { display: inline; }
   .honors-list small::before { display: inline; }
+}
+@container (max-width: 19.99em) {
+  .site-nav { column-gap: .25rem; }
+  .site-nav__brand { font-size: 1.125rem; }
+  .site-nav__actions svg { max-width: 24px; }
+  .profile-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+    gap: .5rem;
+  }
+  .email-link { margin-right: 0; }
+  .contact-status:not(:empty) { left: auto; right: 0; transform: none; }
+  .entry-emblem { grid-row: 1; }
+  .entry .entry-date, .entry-role { grid-column: 1 / -1; }
+}
+@container (max-width: 16em) {
+  .site-mark { display: none; }
+  .site-nav__brand { font-size: 1rem; }
+  .profile-heading h1 { font-size: 1.7rem; }
+  .profile-section h2 { display: block; }
+  .profile-links > a .icon { display: none; }
+  .entry { grid-template-columns: 2rem minmax(0, 1fr); column-gap: .55rem; }
+  .entry-emblem { width: 2rem; height: 2rem; }
+  .term, .grade, .entry-note a, .contact-status:not(:empty) { white-space: normal; }
+  .contact-status:not(:empty) { width: 75vw; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }

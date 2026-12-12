@@ -1,6 +1,7 @@
 <div class="profile-links" role="group" aria-label="Contact, profiles and CV">
-  <a class="cv-link" href="{{ '/files/CV_Xinzhe_Chen.pdf' | relative_url }}" type="application/pdf" aria-label="Curriculum Vitae (CV, PDF)">
+  <a class="cv-link" href="{{ '/files/CV_Xinzhe_Chen.pdf' | relative_url }}" type="application/pdf">
     {% include icon.html name="document" %}<span class="cv-full">Curriculum Vitae</span><span class="cv-short">CV</span>
+    <span class="visually-hidden"> (PDF)</span>
   </a>
   <div class="email-link" id="contact-details">
     <a href="mailto:{{ site.author.email }}">{% include icon.html name="mail" %}<span class="email-label">Email</span><span class="email-address">{{ site.author.email }}</span></a>

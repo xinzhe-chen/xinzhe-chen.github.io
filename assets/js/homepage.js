@@ -59,7 +59,17 @@
       if (!navigation.contains(event.target) && menu.classList.contains('is-open')) setMenu(false);
     });
   }
-  matchMedia('(max-width: 56rem)').addEventListener('change', () => setMenu(false));
+
+  // The button can disappear on rotation or a text-size change.
+  function resetDesktopMenu() {
+    if (menu.classList.contains('is-open') && !menuButton.offsetWidth) setMenu(false);
+  }
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(resetDesktopMenu).observe(menuButton);
+  } else {
+    window.addEventListener('resize', resetDesktopMenu);
+  }
+
   const copy = document.querySelector('.copy-email');
   if (copy) {
     const status = document.querySelector('.contact-status');
