@@ -2,6 +2,7 @@
 layout: archive
 title: "Sitemap"
 permalink: /sitemap/
+redirect_to: /sitemap.xml
 author_profile: true
 ---
 

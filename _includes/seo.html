@@ -7,13 +7,14 @@
 {% assign seo_url = seo_url | default: site.github.url %}
 
 {% if page.url == "/" or page.url == "/index.html" %}
-  {% assign seo_title = site.title %}
+  {% assign seo_title = site.description %}
+  {% assign profile_card = '/images/profile-card.png' | absolute_url %}
 {% elsif page.title %}
   {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
 {% endif %}
 
 {% if seo_title %}
-  {% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once %}
+  {% assign seo_title = seo_title | strip_html | strip_newlines | strip | escape_once %}
 {% endif %}
 
 {% if site.url %}
@@ -88,7 +89,33 @@
   <link rel="next" href="{{ paginator.next_page_path | prepend: seo_url }}">
 {% endif %}
 
-{% if site.social %}
+{% if profile_card %}
+  <meta name="author" content="{{ site.author.name | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ profile_card }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="{{ profile_card }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Xinzhe Chen, National University of Singapore">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": {{ '/' | absolute_url | jsonify }},
+      "mainEntity": {
+        "@type": "Person",
+        "name": {{ site.author.name | jsonify }},
+        "url": {{ '/' | absolute_url | jsonify }},
+        "image": {{ site.author.avatar | prepend: '/images/' | absolute_url | jsonify }},
+        "description": {{ page.excerpt | jsonify }},
+        "affiliation": {"@type": "CollegeOrUniversity", "name": {{ site.author.employer | jsonify }}},
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Electronic Science and Technology of China"},
+        "sameAs": ["https://github.com/{{ site.author.github }}", "https://www.linkedin.com/in/{{ site.author.linkedin }}"]
+      }
+    }
+  </script>
+{% elsif site.social.links %}
   <script type="application/ld+json">
     {
       "@context" : "http://schema.org",
@@ -115,16 +142,16 @@
 <!-- end SEO -->
 
 <!-- Open Graph protocol data (https://ogp.me/), used by social media -->
-<meta property="og:locale" content="{{ site.locale | default: "en" }}">
+<meta property="og:locale" content="{{ site.locale | default: "en-US" | replace: "-", "_" }}">
 <meta property="og:site_name" content="{{ site.title }}"> 
 <meta property="og:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
 {% if page.date %}
   <meta property="og:type" content="article">
 {% endif %}
 {% if page.excerpt %}
-  <meta property="og:description" name="description" content="{{ seo_description }}">
+  <meta property="og:description" content="{{ seo_description }}">
 {% elsif site.og_description %}
-  <meta property="og:description" name="description" content="{{ site.og_description }}">
+  <meta property="og:description" content="{{ site.og_description }}">
 {% endif %}
 {% if seo_url %}
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">

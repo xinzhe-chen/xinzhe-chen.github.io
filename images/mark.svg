@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64" fill="none" stroke="#14665f" stroke-width="2.6">
+  <style>@media (prefers-color-scheme:dark){svg{stroke:#7dd9ce}}</style>
+  <ellipse id="ring" rx="29" ry="13"/>
+  <use href="#ring" transform="rotate(22.5)"/>
+  <use href="#ring" transform="rotate(45)"/>
+  <use href="#ring" transform="rotate(67.5)"/>
+  <use href="#ring" transform="rotate(90)"/>
+  <use href="#ring" transform="rotate(112.5)"/>
+  <use href="#ring" transform="rotate(135)"/>
+  <use href="#ring" transform="rotate(157.5)"/>
+</svg>

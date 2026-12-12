@@ -1,20 +1,13 @@
-/* Interactions for the homepage and guestbook. */
+/* Native links and disclosures stay usable if this script is unavailable. */
 (function () {
   const root = document.documentElement;
   const navigation = document.querySelector('.site-nav');
-  if (!navigation) return;
   const menu = navigation.querySelector('.site-nav__links');
   const menuButton = navigation.querySelector('.site-nav__toggle');
   const themeButton = navigation.querySelector('.site-nav__theme');
-  const contact = document.querySelector('.author__urls-wrapper');
-  const contactButton = contact && contact.querySelector('button');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 1024px)');
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-  let cancelScroll = null;
-  let scrollQueued = false;
 
-  function storedTheme() {
+  function savedTheme() {
     try { return localStorage.getItem('theme'); } catch (_) { return null; }
   }
 
@@ -22,18 +15,23 @@
     if (dark) root.dataset.theme = 'dark';
     else root.removeAttribute('data-theme');
     themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    themeButton.setAttribute('aria-pressed', String(dark));
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#191b1e' : '#ffffff';
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(root).getPropertyValue('--paper').trim();
   }
 
-  setTheme(storedTheme() === 'dark' || ((!storedTheme() || storedTheme() === 'system') && systemTheme.matches));
+  function followPreference() {
+    const theme = savedTheme();
+    setTheme(theme === 'dark' || (theme !== 'light' && systemTheme.matches));
+  }
+  followPreference();
   themeButton.addEventListener('click', () => {
     const dark = root.dataset.theme !== 'dark';
-    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (_) { /* Theme still works without storage. */ }
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (_) { /* Session only. */ }
     setTheme(dark);
   });
-  systemTheme.addEventListener('change', event => {
-    if (!storedTheme() || storedTheme() === 'system') setTheme(event.matches);
+  systemTheme.addEventListener('change', followPreference);
+  window.addEventListener('storage', event => {
+    if (event.key === 'theme' || !event.key) followPreference();
   });
 
   function setMenu(open) {
@@ -42,140 +40,87 @@
     menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
   }
 
-  function setContact(open) {
-    if (!contactButton) return;
-    contact.classList.toggle('is-open', open);
-    contactButton.setAttribute('aria-expanded', String(open));
-    contactButton.querySelector('span').textContent = open ? '−' : '+';
-  }
-
   menuButton.addEventListener('click', event => {
-    setContact(false);
     const open = !menu.classList.contains('is-open');
     setMenu(open);
     if (open && event.detail === 0) menu.querySelector('a').focus();
   });
-  if (contactButton) contactButton.addEventListener('click', event => {
-    setMenu(false);
-    const open = !contact.classList.contains('is-open');
-    setContact(open);
-    if (open && event.detail === 0) contact.querySelector('a').focus();
-  });
   menu.addEventListener('click', event => {
     if (event.target.closest('a')) setMenu(false);
   });
-  document.addEventListener('click', event => {
-    if (!navigation.contains(event.target)) setMenu(false);
-    if (contact && !contact.contains(event.target)) setContact(false);
-  });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (menu.classList.contains('is-open')) { setMenu(false); menuButton.focus(); }
-    if (contact && contact.classList.contains('is-open')) { setContact(false); contactButton.focus(); }
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+      setMenu(false);
+      menuButton.focus();
+    }
   });
-  document.addEventListener('focusin', event => {
-    if (!navigation.contains(event.target)) setMenu(false);
-    if (contact && !contact.contains(event.target)) setContact(false);
-  });
-  desktop.addEventListener('change', () => { setMenu(false); setContact(false); });
-
-  const copyEmail = document.querySelector('.copy-email');
-  if (copyEmail) copyEmail.addEventListener('click', async () => {
+  for (const name of ['click', 'focusin']) {
+    document.addEventListener(name, event => {
+      if (!navigation.contains(event.target) && menu.classList.contains('is-open')) setMenu(false);
+    });
+  }
+  matchMedia('(max-width: 56rem)').addEventListener('change', () => setMenu(false));
+  const copy = document.querySelector('.copy-email');
+  if (copy) {
     const status = document.querySelector('.contact-status');
-    try {
-      await navigator.clipboard.writeText(copyEmail.dataset.email);
-      status.textContent = 'Email copied';
-    } catch (_) {
-      status.textContent = 'Select the email address to copy it.';
-    }
-  });
+    let clearStatus;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      clearTimeout(clearStatus);
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(copy.dataset.email);
+        status.textContent = 'Email copied';
+      } catch (_) {
+        // On restricted browsers, expose a selectable address even on small screens.
+        status.textContent = copy.dataset.email;
+        const range = document.createRange();
+        range.selectNodeContents(status);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      clearStatus = setTimeout(() => { status.textContent = ''; }, 4000);
+    });
+  }
 
-  const header = document.querySelector('.masthead');
-  function offset() { return Math.round(header.getBoundingClientRect().height) + 24; }
-  new ResizeObserver(() => root.style.setProperty('--masthead-offset', header.offsetHeight + 'px')).observe(header);
+  // Leave fragment scrolling, keyboard focus and history to the browser.
+  const sections = Array.from(menu.querySelectorAll('a[href*="#"]'), link => ({
+    link,
+    target: document.getElementById(link.hash.slice(1))
+  })).filter(item => item.target);
+  if (!sections.length) return;
 
-  const targets = Array.from(menu.querySelectorAll('a')).map(link => {
-    const url = new URL(link.href);
-    const local = url.origin === location.origin && url.pathname === location.pathname;
-    const section = local && url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
-    return {link, section};
-  }).filter(item => item.section);
-
+  let current;
+  let queued = false;
   function updateNavigation() {
-    if (!targets.length) return;
-    let current = targets[0];
-    for (const item of targets) {
-      if (item.section.getBoundingClientRect().top <= offset() + 16) current = item;
+    queued = false;
+    const threshold = navigation.getBoundingClientRect().bottom + 54;
+    let active = sections[0];
+    for (const item of sections) {
+      if (item.target.getBoundingClientRect().top <= threshold) active = item;
     }
-    if (scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2) current = targets[targets.length - 1];
-    for (const item of targets) {
-      item.link.classList.toggle('is-active', item === current);
-      if (item === current) item.link.setAttribute('aria-current', 'location');
-      else item.link.removeAttribute('aria-current');
+    // Several final sections can share the last scroll position on a tall screen.
+    if (scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2) {
+      const requested = document.getElementById(location.hash.slice(1));
+      active = sections.find(item => item.target.contains(requested) &&
+        item.target.getBoundingClientRect().top >= threshold - 60) || sections[sections.length - 1];
     }
+    if (current === active) return;
+    if (current) current.link.removeAttribute('aria-current');
+    current = active;
+    current.link.setAttribute('aria-current', 'location');
   }
 
-  function scrollTo(y) {
-    if (cancelScroll) cancelScroll();
-    const start = scrollY;
-    const delta = y - start;
-    if (motion.matches || Math.abs(delta) < 2) { window.scrollTo(0, y); return Promise.resolve(true); }
-    return new Promise(resolve => {
-      const began = performance.now();
-      const duration = Math.min(520, Math.max(220, Math.abs(delta) * 0.3));
-      let frame;
-      cancelScroll = () => { cancelAnimationFrame(frame); cancelScroll = null; resolve(false); };
-      function step(now) {
-        const t = Math.min((now - began) / duration, 1);
-        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        window.scrollTo(0, start + delta * eased);
-        if (t < 1) frame = requestAnimationFrame(step);
-        else { cancelScroll = null; resolve(true); }
-      }
-      frame = requestAnimationFrame(step);
-    });
+  function scheduleUpdate() {
+    if (!queued) requestAnimationFrame(updateNavigation);
+    queued = true;
   }
-
-  for (const {link, section} of targets) link.addEventListener('click', async event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    setMenu(false);
-    setContact(false);
-    const reached = await scrollTo(Math.max(0, section.getBoundingClientRect().top + scrollY - offset()));
-    if (!reached) return;
-    if (location.hash !== '#' + section.id) history.pushState(null, '', '#' + section.id);
-    updateNavigation();
-  });
-  for (const event of ['wheel', 'touchstart']) window.addEventListener(event, () => {
-    if (cancelScroll) cancelScroll();
-  }, {passive:true});
-  window.addEventListener('keydown', event => {
-    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(event.key) && cancelScroll) cancelScroll();
-  });
-  window.addEventListener('scroll', () => {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    requestAnimationFrame(() => { updateNavigation(); scrollQueued = false; });
-  }, {passive:true});
-  window.addEventListener('resize', updateNavigation);
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('hashchange', scheduleUpdate);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(scheduleUpdate).observe(document.querySelector('main'));
+  }
   updateNavigation();
-
-  if (!motion.matches && 'IntersectionObserver' in window) {
-    const items = document.querySelectorAll('.profile-intro, .page__content > h1, .page__content > h2, .page__content > p, .availability-note, .document-links, .publication-card, .homepage-list > li, .comment-intro, .comment-panel');
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    }, {threshold:0, rootMargin:'0px 0px -24px 0px'});
-    let index = 0;
-    for (const item of items) {
-      item.classList.add('reveal-on-scroll');
-      item.style.setProperty('--reveal-delay', Math.min(index++ % 3 * 45, 90) + 'ms');
-      observer.observe(item);
-    }
-    motion.addEventListener('change', event => {
-      if (event.matches) { items.forEach(item => item.classList.add('is-visible')); observer.disconnect(); }
-    });
-  }
 })();

@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Xinzhe Chen"
 title_separator          : "-"
 name                     : &name "Xinzhe Chen"
-description              : &description "Xinzhe Chen | Applied Cryptography, Network Security and Privacy, Blockchain"
+description              : &description "Xinzhe Chen | Applied Cryptography, Network Security, and Privacy"
 url                      : https://xinzhe-chen.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
 giscus_theme_origin      : https://xinzhe-chen.github.io
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
@@ -24,7 +24,7 @@ repository               : "xinzhe-chen/xinzhe-chen.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "profile.webp"
   name             : "Xinzhe Chen"
   pronouns         : # example: "she/her"  
   bio              : "M.Sc. Student in Computer Engineering"
@@ -167,6 +167,34 @@ include:
   - _pages
   - files
 exclude:
+  # Academic Pages demo material stays in the repository, out of the public site.
+  - "_portfolio/portfolio-[12].*"
+  - "_posts/*-blog-post-[1-4].md"
+  - _posts/2199-01-01-future-post.md
+  - "_publications/*-paper-title-number-[1-5].md"
+  - "_talks/201[2-4]-*-talk-[1-3].md"
+  - _talks/2013-03-01-tutorial-1.md
+  - "_teaching/201[45]-spring-teaching-[12].md"
+  - _pages/archive-layout-with-content.md
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/tag-archive.html
+  - _pages/talkmap.html
+  - _pages/talks.html
+  - _pages/teaching.html
+  - _pages/year-archive.html
+  - files/bibtex1.bib
+  - "files/paper[1-3].pdf"
+  - "files/slides[1-3].pdf"
+  - talkmap
+  - markdown_generator
+  - scripts
+  - CONTRIBUTING.md
+  - docker-compose.yaml
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -238,6 +266,10 @@ collections:
 
 # These settings control how pages and collections are included in the site
 defaults:
+  - scope:
+      path: "googlee2cdfd70cdf07d91.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""

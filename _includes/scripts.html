@@ -1,5 +1,5 @@
 {% if page.page_class == 'homepage' %}
-<script defer src="{{ base_path }}/assets/js/homepage.js?v={{ asset_version }}"></script>
+<script defer src="{{ '/assets/js/homepage.js' | relative_url }}?v={{ asset_version }}" onerror="document.documentElement.classList.remove('js')"></script>
 {% else %}
 <script type="module" src="{{ base_path }}/assets/js/main.min.js"></script>
 {% endif %}

@@ -1,123 +1,120 @@
 ---
+layout: default
 permalink: /
 title: "Xinzhe Chen"
-excerpt: "M.Sc. student at NUS working on applied cryptography, network security and privacy, and blockchain."
-author_profile: false
-hide_page_title: true
+excerpt: "Xinzhe Chen is an M.Sc. student in Computer Engineering at the National University of Singapore working on applied cryptography, network security, and privacy."
 page_class: homepage
 redirect_from:
   - /about/
   - /about.html
 ---
 
-<div class="profile-intro">
-<div class="profile-intro__copy" markdown="1">
-
-# About Me
-{: #about-me}
-
-I am pursuing an M.Sc. in Computer Engineering at the **National University of Singapore (NUS)**. I received my B.Eng. in Cyberspace Security from the **University of Electronic Science and Technology of China (UESTC)**.
-
-My research interests are **Applied Cryptography** and **Network Security and Privacy**. I am also interested in **Blockchain**.
-
-{% include profile-links.html %}
-
-</div>
-<img class="profile-intro__portrait" src="{{ site.author.avatar | prepend: "/images/" | relative_url }}" alt="Xinzhe Chen" width="112" height="140">
-</div>
-
-<div class="document-links" aria-label="Academic documents">
-  <a class="document-link document-link--primary" href="{{ '/files/CV_Xinzhe_Chen.pdf' | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> Curriculum Vitae</a>
-</div>
-
-<details class="availability-note" id="contact-details">
-  <summary><span>I am actively looking for research opportunities in these areas.</span><span class="availability-trigger">Get in touch <span aria-hidden="true">&rarr;</span></span></summary>
-  <div class="contact-details">
-    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-    <button type="button" class="copy-email" data-email="{{ site.author.email }}">Copy email</button>
-    <span class="contact-status" role="status" aria-live="polite"></span>
+<section id="about-me" class="profile-intro" aria-labelledby="profile-name" tabindex="-1">
+  <div class="profile-heading">
+    <h1 id="profile-name">{{ site.author.name }}</h1>
+    <p class="availability">Open to research opportunities</p>
   </div>
-</details>
+  <div class="profile-portrait">
+    <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Xinzhe Chen snorkeling" width="480" height="600" fetchpriority="high">
+  </div>
+  <div class="profile-bio">
+    <p>I’m an M.Sc. student in Computer Engineering at the <a href="#nus">National University of Singapore</a>. I earned my B.Eng. in Cyberspace Security at <a href="#uestc">UESTC</a>.</p>
+    <p>I work on <strong>applied cryptography</strong>, <strong>network security</strong>, and <strong>privacy</strong>. I build proof systems to verify language model inference and study post-quantum protocols.</p>
+  </div>
+  {% include profile-links.html %}
+</section>
 
-## Publications &amp; Preprints
-{: #publications}
+<section id="publications" class="profile-section" aria-labelledby="publications-heading" tabindex="-1">
+  <h2 id="publications-heading">Publications &amp; Preprints</h2>
+  <ul class="publication-list" role="list">
+    {% for paper in site.data.papers %}
+    <li class="paper">
+      <div class="paper-figure paper-figure--{{ paper.figure }}" aria-hidden="true">
+        {% include paper-figure.html figure=paper.figure %}
+      </div>
+      <div class="paper-body">
+        <h3 id="title-{{ paper.figure }}">{{ paper.title | escape }}</h3>
+        <div class="paper-meta">
+          {% if paper.url %}
+          <a href="{{ paper.url }}">{{ paper.venue }} {% include icon.html name="external" %}</a>
+          {% else %}
+          <span>{{ paper.venue }}</span>
+          {% endif %}
+          <span class="paper-status paper-status--{{ paper.status | slugify }}">{{ paper.status }}</span>
+        </div>
+        <details class="paper-details">
+          <summary aria-labelledby="summary-{{ paper.figure }} title-{{ paper.figure }}">
+            <span id="summary-{{ paper.figure }}" class="visually-hidden">Research summary for</span>{% include icon.html name="plus" %}
+          </summary>
+          <div class="paper-summary">
+            <p class="paper-credit">{% if paper.contribution %}{{ paper.contribution }} &middot; {% endif %}Joint work with {{ paper.collaborator }}</p>
+            <p>{{ paper.summary }}</p>
+          </div>
+        </details>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
 
-<ul class="publication-list">
-  <li class="publication-card">
-    <div class="publication-card__meta"><span class="publication-card__status">Under submission</span><span>ICLR 2027</span></div>
-    <h3 class="publication-card__title">Incremental Verifiable Inference for State Space Language Models</h3>
-  </li>
-  <li class="publication-card">
-    <div class="publication-card__meta"><span class="publication-card__status publication-card__status--accepted">Accepted</span><span>Journal of Cryptologic Research</span></div>
-    <h3 class="publication-card__title">Distributed zkSNARK via Folding Schemes</h3>
-  </li>
-  <li class="publication-card">
-    <div class="publication-card__meta"><span class="publication-card__status">Under submission</span><span>PKC 2027</span></div>
-    <h3 class="publication-card__title"><a href="https://eprint.iacr.org/2025/2327">Code-based Distributed Polynomial Commitment Scheme with Linear Prover Time and Polylogarithmic Communication</a></h3>
-  </li>
-</ul>
+<section id="internships" class="profile-section" aria-labelledby="experience-heading" tabindex="-1">
+  <h2 id="experience-heading">Experience</h2>
+  <ul class="entry-list" role="list">
+    <li class="entry">
+      <img class="entry-emblem" src="{{ '/images/huawei_logo.jpg' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+      <h3>Huawei 2012 Laboratories, Singapore Research Center</h3>
+      <p class="entry-date"><time datetime="2025-09">Sep 2025</time> – Present</p>
+      <p class="entry-role">Research Intern</p>
+      <p class="entry-note">I work on formal verification of security protocols and IEEE 802.11 standardization. I built a platform for analyzing 2,000+ documents from 10+ 3GPP meetings.</p>
+    </li>
+    <li class="entry">
+      <img class="entry-emblem" src="{{ '/images/bimsa_logo.ico' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+      <h3><a href="https://www.bimsa.cn/detail/ChenXinzhe.html">Beijing Institute of Mathematical Sciences and Applications (BIMSA) {% include icon.html name="external" %}</a></h3>
+      <p class="entry-date"><time datetime="2025-12">Dec 2025</time> – <time datetime="2026-05">May 2026</time></p>
+      <p class="entry-role">Research Assistant</p>
+      <p class="entry-note">I studied how the choice of one-way function affects the size and efficiency of post-quantum signatures in the <span class="term">VOLE-in-the-Head</span> framework. <a href="https://www.bimsa.cn/talk/47240.html">Invited talk {% include icon.html name="external" %}</a></p>
+    </li>
+  </ul>
+</section>
 
-## Experience
-{: #internships}
+<section id="education" class="profile-section" aria-labelledby="education-heading" tabindex="-1">
+  <h2 id="education-heading">Education</h2>
+  <ul class="entry-list" role="list">
+    <li class="entry" id="nus" tabindex="-1">
+      <img class="entry-emblem" src="{{ '/images/nus.webp' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+      <h3>National University of Singapore (NUS)</h3>
+      <p class="entry-date"><time datetime="2025-08">Aug 2025</time> – <time datetime="2027-01">Jan 2027</time> (expected)</p>
+      <p class="entry-role">M.Sc. in Computer Engineering</p>
+      <p class="entry-note">College of Design and Engineering <span class="grade">GPA 4.38/5.0</span></p>
+    </li>
+    <li class="entry" id="uestc" tabindex="-1">
+      <img class="entry-emblem" src="{{ '/images/uestc.webp' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+      <h3>University of Electronic Science and Technology of China (UESTC)</h3>
+      <p class="entry-date"><time datetime="2021-09">Sep 2021</time> – <time datetime="2025-07">Jul 2025</time></p>
+      <p class="entry-role">B.Eng. in Cyberspace Security</p>
+      <p class="entry-note">School of Computer Science and Engineering <span class="grade">GPA 3.73/4.0</span></p>
+      <p class="entry-note">Graduation project on redactable blockchain with secure trapdoor key exchange.</p>
+    </li>
+  </ul>
+</section>
 
-<ul class="homepage-list experience-list">
-  <li class="curriculum-entry">
-    <img class="entry-emblem" src="{{ '/images/huawei_logo.jpg' | relative_url }}" alt="" width="32" height="32" loading="lazy">
-    <div class="entry-body">
-    <div class="date-row">
-      <h3 class="entry-title">Huawei 2012 Labs Singapore Research Center</h3>
-      <span class="item-date">Sep 2025 - Present</span>
-    </div>
-    <p class="entry-meta">Research Intern &middot; Wi-Fi and IEEE 802.11 Standardization Research</p>
-    </div>
-  </li>
-  <li class="curriculum-entry">
-    <img class="entry-emblem" src="{{ '/images/bimsa_logo.ico' | relative_url }}" alt="" width="32" height="32" loading="lazy">
-    <div class="entry-body">
-    <div class="date-row">
-      <h3 class="entry-title"><a href="https://www.bimsa.cn/detail/ChenXinzhe.html">Beijing Institute of Mathematical Sciences and Applications (BIMSA)</a></h3>
-      <span class="item-date">Dec 2025 - May 2026</span>
-    </div>
-    <p class="entry-meta">Research Assistant</p>
-    </div>
-  </li>
-</ul>
-
-## Education
-{: #education}
-
-<ul class="homepage-list experience-list">
-  <li class="curriculum-entry">
-    <img class="entry-emblem" src="{{ '/images/nus_logo.jpg' | relative_url }}" alt="" width="32" height="32" loading="lazy">
-    <div class="entry-body">
-    <div class="date-row">
-      <h3 class="entry-title">National University of Singapore (NUS)</h3>
-      <span class="item-date">Aug 2025 - Jan 2027</span>
-    </div>
-    <p class="entry-meta">M.Sc. in Computer Engineering &middot; Expected Jan 2027</p>
-    <p class="entry-description">College of Design and Engineering &middot; GPA: <strong>4.38/5.0</strong></p>
-    </div>
-  </li>
-  <li class="curriculum-entry">
-    <img class="entry-emblem" src="{{ '/images/uestclog' | relative_url }}" alt="" width="32" height="32" loading="lazy">
-    <div class="entry-body">
-    <div class="date-row">
-      <h3 class="entry-title">University of Electronic Science and Technology of China (UESTC)</h3>
-      <span class="item-date">Sep 2021 - Jul 2025</span>
-    </div>
-    <p class="entry-meta">B.Eng. in Cyberspace Security</p>
-    <p class="entry-description">School of Computer Science and Engineering &middot; GPA: <strong>3.73/4.0</strong></p>
-    </div>
-  </li>
-</ul>
-
-## Honors &amp; Awards
-{: #honors}
-
-<ul class="homepage-list honors-list">
-  <li><div class="date-row"><span class="item-content"><strong>Outstanding Graduation Project</strong> <span class="item-affiliation">&middot; NUSRI</span></span><span class="item-date">May 2025</span></div></li>
-  <li><div class="date-row"><span class="item-content"><strong>Outstanding Student Scholarship</strong> <span class="item-affiliation">&middot; UESTC</span></span><span class="item-date">Dec 2024</span></div></li>
-  <li><div class="date-row"><span class="item-content"><strong>Model Student Scholarship</strong> <span class="item-affiliation">&middot; UESTC</span></span><span class="item-date">Dec 2022, 2023</span></div></li>
-</ul>
-
-{% include profile-visitor.html %}
+<section id="honors" class="profile-section" aria-labelledby="honors-heading" tabindex="-1">
+  <h2 id="honors-heading">Honors &amp; Awards</h2>
+  <ul class="honors-list" role="list">
+    <li><span>Graduation Perseverance Award <small>UESTC</small></span><time datetime="2025-06">Jun 2025</time></li>
+    <li><span>Outstanding Graduation Project <small>NUSRI</small></span><time datetime="2025-05">May 2025</time></li>
+    <li><span>Outstanding Student Scholarship <small>UESTC</small></span><time datetime="2024-12">Dec 2024</time></li>
+    <li><span>Model Student Scholarship <small>UESTC</small></span><span class="entry-date">Dec 2022 &amp; 2023</span></li>
+  </ul>
+  <details class="more-honors">
+    <summary>Additional honors {% include icon.html name="down" %}</summary>
+    <ul class="honors-list" role="list">
+      <li><span>Outstanding Organization Award <small>NUSRI</small></span><time datetime="2025-05">May 2025</time></li>
+      <li><span>Bronze Award, China International College Students’ Innovation Competition <small>UESTC campus selection</small></span><time datetime="2024">2024</time></li>
+      <li><span>Outstanding Student Union Staff Member <small>SCSE, UESTC</small></span><time datetime="2024-06">Jun 2024</time></li>
+      <li><span>Outstanding Student Union Staff Member <small>UESTC</small></span><time datetime="2024-05">May 2024</time></li>
+      <li><span>Outstanding Individual in Social Practice <small>UESTC</small></span><time datetime="2022-12">Dec 2022</time></li>
+      <li><span>Star of the Quarter <small>Yan Shi New Media Center, UESTC</small></span><time datetime="2022-05">May 2022</time></li>
+    </ul>
+  </details>
+</section>

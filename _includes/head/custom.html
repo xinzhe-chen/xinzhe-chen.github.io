@@ -2,9 +2,6 @@
 
 <!-- start custom head snippets -->
 
-<!-- Support for Academicons -->
-<link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
-
 <script>
   document.documentElement.classList.add("js-enhanced");
   try {
@@ -15,6 +12,13 @@
   } catch (_) { /* Use the default theme when storage is unavailable. */ }
 </script>
 
+{% if page.page_class == 'homepage' %}
+<link rel="icon" type="image/svg+xml" href="{{ '/images/mark.svg' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/images/academic-touch.png' | relative_url }}">
+<meta name="theme-color" content="#fcfcfa">
+{% else %}
+<!-- Support for Academicons -->
+<link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
 <style>
   :root {
     --nav-link-text-color: #3f4b59;
@@ -263,7 +267,6 @@
   }
 </style>
 
-{% unless page.page_class == 'homepage' %}
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     const themeToggle = document.querySelector('#theme-toggle a');
@@ -600,7 +603,6 @@
 </script>
 
 <!-- favicon from https://commons.wikimedia.org/wiki/File:OOjs_UI_icon_academic-progressive.svg -->
-{% endunless %}
 <link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon-180x180.png"/>
 <link rel="icon" type="image/svg+xml" href="{{ base_path }}/images/favicon.svg"/>
 <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-32x32.png" sizes="32x32"/>
@@ -608,5 +610,6 @@
 <link rel="manifest" href="{{ base_path }}/images/manifest.json"/>
 <link rel="icon" href="/images/favicon.ico"/>
 <meta name="theme-color" content="#ffffff"/>
+{% endif %}
 
 <!-- end custom head snippets -->

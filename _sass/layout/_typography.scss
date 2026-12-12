@@ -8,17 +8,37 @@
 }
 
 @font-face {
-  font-family: "Crimson Text";
+  font-family: "Source Serif 4";
   font-style: normal;
-  font-weight: 600;
+  font-weight: 200 900;
   font-display: swap;
-  src: url("../fonts/crimson-text-latin-600.woff2") format("woff2");
+  src: url("../fonts/source-serif-4-latin.woff2") format("woff2");
+}
+
+/* Match line lengths while the variable fonts download on slow connections. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400 500;
+  size-adjust: 107%;
 }
 
 @font-face {
-  font-family: "Crimson Text";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../fonts/crimson-text-latin-400.woff2") format("woff2");
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 501 700;
+}
+
+@font-face {
+  font-family: "Serif Fallback";
+  src: local("Georgia");
+  font-weight: 400 500;
+  size-adjust: 98%;
+}
+
+@font-face {
+  font-family: "Serif Fallback";
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  font-weight: 501 700;
+  size-adjust: 88%;
 }

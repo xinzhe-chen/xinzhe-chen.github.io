@@ -2,6 +2,7 @@
 layout: archive
 title: "CV"
 permalink: /cv/
+redirect_to: /files/CV_Xinzhe_Chen.pdf
 author_profile: true
 redirect_from:
   - /resume

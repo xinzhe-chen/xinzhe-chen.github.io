@@ -15,17 +15,21 @@ layout: compress
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    {% include browser-upgrade.html %}
     {% include masthead.html %}
 
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
+    {% if page.page_class == 'homepage' %}
+      <main id="main" tabindex="-1">{{ content }}</main>
+      {% include profile-visitor.html %}
+    {% else %}
+      {% include browser-upgrade.html %}
+      {{ content }}
+      <div class="page__footer">
+        <footer>
+          {% include footer/custom.html %}
+          {% include footer.html %}
+        </footer>
+      </div>
+    {% endif %}
 
     {% include scripts.html %}
 

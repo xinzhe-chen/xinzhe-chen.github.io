@@ -1,0 +1,21 @@
+<svg viewBox="0 0 144 94" width="144" height="94" fill="none" stroke="currentColor" stroke-linejoin="round">
+  {% case include.figure %}
+  {% when 'inference' %}
+    <g transform="translate(0 4) scale(1 .84)">
+    {% for i in (0..14) %}
+    <path d="M8 {{ i | times: 2.6 | plus: 28 }} C38 {{ i | times: 3.4 | plus: 101 }} 42 {{ i | times: -3 | plus: -25 }} 76 {{ i | times: 1.7 | plus: 28 }} S110 {{ i | times: -5.5 | plus: 78 }} 136 {{ i | times: 2.5 | plus: 29 }}"/>
+    {% endfor %}
+    </g>
+  {% when 'folding' %}
+    {% for i in (0..14) %}
+    <path d="M10 {{ i | times: 2.2 | plus: 43 }} L49 {{ i | times: 2.6 | plus: 10 }} 92 {{ i | times: 2.6 | plus: 49 }} 134 {{ i | times: 2.2 | plus: 20 }}"/>
+    {% endfor %}
+  {% when 'commitment' %}
+    <g transform="translate(72 47) rotate(-15) scale(1 .6)" stroke-width="1.2">
+      <ellipse id="orbit" rx="60" ry="29"/>
+      {% for i in (1..21) %}
+      <use href="#orbit" transform="rotate({{ i | times: 8.182 }})"/>
+      {% endfor %}
+    </g>
+  {% endcase %}
+</svg>

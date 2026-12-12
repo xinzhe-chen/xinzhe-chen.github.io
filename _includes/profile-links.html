@@ -1,5 +1,12 @@
-<div class="profile-links" aria-label="Contact and profiles">
-  <a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
-  <a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-  <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+<div class="profile-links" role="group" aria-label="Contact, profiles and CV">
+  <a class="cv-link" href="{{ '/files/CV_Xinzhe_Chen.pdf' | relative_url }}" type="application/pdf" aria-label="Curriculum Vitae (CV, PDF)">
+    {% include icon.html name="document" %}<span class="cv-full">Curriculum Vitae</span><span class="cv-short">CV</span>
+  </a>
+  <div class="email-link" id="contact-details">
+    <a href="mailto:{{ site.author.email }}">{% include icon.html name="mail" %}<span class="email-label">Email</span><span class="email-address">{{ site.author.email }}</span></a>
+    <button type="button" class="copy-email" aria-label="Copy email address" title="Copy email address" data-email="{{ site.author.email }}" hidden>{% include icon.html name="copy" %}</button>
+    <span class="contact-status" role="status"></span>
+  </div>
+  <a href="https://github.com/{{ site.author.github }}">{% include icon.html name="github" %}GitHub</a>
+  <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">{% include icon.html name="linkedin" %}LinkedIn</a>
 </div>
