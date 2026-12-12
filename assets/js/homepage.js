@@ -101,6 +101,68 @@
   })).filter(item => item.target);
   if (!sections.length) return;
 
+  const papers = Array.from(document.querySelectorAll('.paper-details'));
+  const togglePapers = document.querySelector('.toggle-papers');
+  const allOpen = () => papers.every(paper => paper.open);
+  function updatePaperToggle() {
+    const expanded = allOpen();
+    const action = expanded ? 'Collapse all' : 'Expand all';
+    togglePapers.classList.toggle('all-open', expanded);
+    togglePapers.querySelector('span').textContent = action;
+    togglePapers.title = action + ' summaries';
+    togglePapers.setAttribute('aria-label', togglePapers.title);
+  }
+  if (togglePapers && papers.length > 1) {
+    togglePapers.hidden = false;
+    togglePapers.addEventListener('click', () => {
+      const open = !allOpen();
+      papers.forEach(paper => { paper.open = open; });
+    });
+    papers.forEach(paper => paper.addEventListener('toggle', updatePaperToggle));
+    updatePaperToggle();
+  }
+
+  // Native fragments work without JavaScript. Also open a shared summary on arrival.
+  function showLinkedPaper() {
+    const target = document.getElementById(location.hash.slice(1));
+    const paper = target?.closest('.paper')?.querySelector('.paper-details');
+    if (paper) paper.open = true;
+  }
+  showLinkedPaper();
+  window.addEventListener('hashchange', showLinkedPaper);
+
+  function enablePaperLink(link) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = link.className;
+    button.setAttribute('aria-describedby', link.getAttribute('aria-describedby'));
+    const label = document.createElement('span');
+    label.textContent = 'Copy link';
+    button.append(link.querySelector('svg').cloneNode(true), label);
+    const status = link.parentNode.querySelector('.link-status');
+    link.replaceWith(button);
+    let reset;
+    button.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(link.href);
+        label.textContent = status.textContent = 'Link copied';
+        reset = setTimeout(() => {
+          label.textContent = 'Copy link';
+          status.textContent = '';
+        }, 2400);
+      } catch (_) {
+        // Restore the actual link if clipboard access is blocked.
+        button.replaceWith(link);
+        status.textContent = 'Use the permalink to share this paper.';
+        link.focus({ preventScroll: true });
+      }
+    });
+  }
+  if (navigator.clipboard?.writeText) {
+    document.querySelectorAll('.paper-link').forEach(enablePaperLink);
+  }
+
   let current;
   let queued = false;
   function updateNavigation() {

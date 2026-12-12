@@ -1,33 +1,34 @@
 # Status describes the version listed here. A venue alone does not imply acceptance.
 - title: Incremental Verifiable Inference for Large Language Models
+  id: incremental-inference
   venue: ICLR 2027
   status: Under review
   figure: inference
   contribution: First author
-  collaborator: Yanze Jiang
   summary: >-
-    How can we verify a language model’s output as it generates new tokens?
-    I built an incremental proof system in Rust and evaluated it on a quantized
-    <span class="term">Mamba-3</span> model with 187 million parameters over sequences of up to 16,000 steps.
+    The system extends a proof of the model’s computation as it generates tokens.
+    I evaluated my Rust implementation on a quantized <span class="term">Mamba-3</span>
+    model with 187&nbsp;million parameters over sequences of up to 16,000&nbsp;steps.
 
 - title: Distributed zkSNARK via Folding Schemes
+  id: distributed-zksnark
   venue: Journal of Cryptologic Research
   status: Accepted
   figure: folding
-  collaborator: Zesheng Li
   summary: >-
-    We use folding to combine sumcheck instances across provers and reduce the cost of opening
-    polynomial commitments. With eight provers, our Rust implementation was 4.1–4.9× as fast
-    as HyperPianist and produced proofs of 8.5–9.9 KB.
+    Folding combines sumcheck instances across provers and reduces the cost of opening
+    polynomial commitments. With eight provers, the Rust implementation achieved a
+    <span class="term">4.1–4.9×</span> proving speedup over HyperPianist and produced
+    proofs of <span class="term">8.5–9.9 KB</span>.
 
 - title: Code-based Distributed Polynomial Commitment Scheme with Linear Prover Time and Polylogarithmic Communication
+  id: distributed-commitments
   venue: IACR ePrint 2025/2327
   url: https://eprint.iacr.org/2025/2327
   status: Preprint
   figure: commitment
   contribution: Second author
-  collaborator: Zesheng Li
   summary: >-
-    We designed a transparent, post-quantum polynomial commitment scheme for distributed provers.
-    We tested joint and independent openings with eight local parties. In a component benchmark,
-    we reduced the sumcheck transcript payload to one eighth of its original size.
+    In tests of this transparent, <span class="term">post-quantum</span> scheme, eight local
+    parties opened commitments both collectively and independently. A component benchmark
+    showed an eightfold reduction in the sumcheck transcript payload.

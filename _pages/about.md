@@ -12,43 +12,54 @@ redirect_from:
 <section id="about-me" class="profile-intro" aria-labelledby="profile-name" tabindex="-1">
   <div class="profile-heading">
     <h1 id="profile-name">{{ site.author.name }}</h1>
-    <p class="availability">Open to research opportunities</p>
+    <p class="profile-affiliation">
+      <span>M.Sc. student in Computer Engineering</span>
+      <a href="#nus">National University of Singapore</a>
+    </p>
   </div>
   <div class="profile-portrait">
     <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Xinzhe Chen snorkeling" width="480" height="600" fetchpriority="high">
   </div>
   <div class="profile-bio">
-    <p>I’m an M.Sc. student in Computer Engineering at the <a href="#nus">National University of Singapore</a>. I earned my B.Eng. in Cyberspace Security at <a href="#uestc">UESTC</a>.</p>
-    <p>I work on <strong>applied cryptography</strong>, <strong>network security</strong>, and <strong>privacy</strong>. I build proof systems to verify language model inference and study post-quantum protocols.</p>
+    <p>My research spans <strong>applied cryptography</strong>, <strong>network security</strong>, and <strong>privacy</strong>. I build proof systems to verify language model inference and study <span class="term">post-quantum</span> protocols.</p>
+    <p class="availability">Open to research opportunities</p>
   </div>
   {% include profile-links.html %}
 </section>
 
 <section id="publications" class="profile-section" aria-labelledby="publications-heading" tabindex="-1">
-  <h2 id="publications-heading">Publications &amp; Preprints</h2>
+  <div class="publication-heading">
+    <h2 id="publications-heading">Publications &amp; Preprints</h2>
+    <button class="toggle-papers" type="button" hidden>
+      <span>Expand all</span>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m7 9 5-5 5 5"/><path d="m7 15 5 5 5-5"/>
+      </svg>
+    </button>
+  </div>
   <ul class="publication-list" role="list">
     {% for paper in site.data.papers %}
-    <li class="paper">
+    <li class="paper" id="{{ paper.id }}" tabindex="-1">
       <div class="paper-figure paper-figure--{{ paper.figure }}" aria-hidden="true">
         {% include paper-figure.html figure=paper.figure %}
       </div>
       <div class="paper-body">
         <h3 id="title-{{ paper.figure }}">{{ paper.title | escape }}</h3>
         <div class="paper-meta">
-          {% if paper.url %}
-          <a href="{{ paper.url }}">{{ paper.venue }} {% include icon.html name="external" %}</a>
-          {% else %}
-          <span>{{ paper.venue }}</span>
-          {% endif %}
+          <span class="paper-venue">{% if paper.url %}<a href="{{ paper.url }}">{{ paper.venue }} {% include icon.html name="external" %}</a>{% else %}{{ paper.venue }}{% endif %}</span>
           <span class="paper-status paper-status--{{ paper.status | slugify }}">{{ paper.status }}</span>
         </div>
         <details class="paper-details">
           <summary aria-labelledby="summary-{{ paper.figure }} title-{{ paper.figure }}">
-            <span id="summary-{{ paper.figure }}" class="visually-hidden">Research summary for</span>{% include icon.html name="plus" %}
+            <span id="summary-{{ paper.figure }}">Summary<span class="visually-hidden"> of</span></span> {% include icon.html name="down" %}
           </summary>
           <div class="paper-summary">
-            <p class="paper-credit">{% if paper.contribution %}{{ paper.contribution }} &middot; {% endif %}Joint work with {{ paper.collaborator }}</p>
             <p>{{ paper.summary }}</p>
+            <div class="paper-tools">
+              {% if paper.contribution %}<span>{{ paper.contribution }}</span>{% endif %}
+              <a class="paper-link" href="{{ '/' | relative_url }}#{{ paper.id }}" aria-describedby="title-{{ paper.figure }}">{% include icon.html name="link" %}Permalink</a>
+              <span class="link-status visually-hidden" role="status"></span>
+            </div>
           </div>
         </details>
       </div>
@@ -72,7 +83,7 @@ redirect_from:
       <h3><a href="https://www.bimsa.cn/detail/ChenXinzhe.html">Beijing Institute of Mathematical Sciences and Applications (BIMSA) {% include icon.html name="external" %}</a></h3>
       <p class="entry-date"><time datetime="2025-12">Dec 2025</time> – <time datetime="2026-05">May 2026</time></p>
       <p class="entry-role">Research Assistant</p>
-      <p class="entry-note">I studied how the choice of one-way function affects the size and efficiency of post-quantum signatures in the <span class="term">VOLE-in-the-Head</span> framework. <a href="https://www.bimsa.cn/talk/47240.html">Invited talk {% include icon.html name="external" %}</a></p>
+      <p class="entry-note">I studied how the choice of one-way function affects the size and efficiency of <span class="term">post-quantum</span> signatures in the <span class="term">VOLE-in-the-Head</span> framework. <a href="https://www.bimsa.cn/talk/47240.html">Invited talk {% include icon.html name="external" %}</a></p>
     </li>
   </ul>
 </section>

@@ -1,21 +1,39 @@
-<svg viewBox="0 0 144 94" width="144" height="94" fill="none" stroke="currentColor" stroke-linejoin="round">
+<svg viewBox="0 0 180 112" width="180" height="112" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" focusable="false">
   {% case include.figure %}
   {% when 'inference' %}
-    <g transform="translate(0 4) scale(1 .84)">
-    {% for i in (0..14) %}
-    <path d="M8 {{ i | times: 2.6 | plus: 28 }} C38 {{ i | times: 3.4 | plus: 101 }} 42 {{ i | times: -3 | plus: -25 }} 76 {{ i | times: 1.7 | plus: 28 }} S110 {{ i | times: -5.5 | plus: 78 }} 136 {{ i | times: 2.5 | plus: 29 }}"/>
-    {% endfor %}
+    <g transform="translate(3 -1) scale(.965 .925)" stroke-width="1">
+      {% for i in (0..16) %}
+      <path d="M12 {{ 39 | plus: i }} C46 {{ 98 | minus: i }} 56 {{ 9 | plus: i }} 88 {{ i | times: 4 | plus: 24 }} S138 {{ i | times: -3 | plus: 94 }} 168 {{ i | times: -2 | plus: 65 }}"/>
+      {% endfor %}
+      <path d="M12 47 C46 90 56 17 88 56 S138 70 168 49" stroke-width="1.7"/>
+      <g fill="var(--plate)" stroke-width="1.7">
+        <circle cx="12" cy="47" r="3.1"/><circle cx="88" cy="56" r="3.1"/><circle cx="168" cy="49" r="3.1"/>
+      </g>
     </g>
   {% when 'folding' %}
-    {% for i in (0..14) %}
-    <path d="M10 {{ i | times: 2.2 | plus: 43 }} L49 {{ i | times: 2.6 | plus: 10 }} 92 {{ i | times: 2.6 | plus: 49 }} 134 {{ i | times: 2.2 | plus: 20 }}"/>
-    {% endfor %}
+    <defs>
+      <g id="folded-sheet">
+        <path d="M15 45 50 12 94 24 135 10 164 34 123 48 79 36 44 69Z" fill="var(--plate)" stroke="none"/>
+        <path d="M15 45 50 12 79 36 44 69Z" fill="currentColor" fill-opacity=".09"/>
+        <path d="M50 12 94 24 123 48 79 36Z" fill="currentColor" fill-opacity=".45"/>
+        <path d="M94 24 135 10 164 34 123 48Z" fill="currentColor" fill-opacity=".16"/>
+        <path d="M29.5 57 64.5 24 108.5 36 149.5 22" stroke-dasharray="2 3"/>
+      </g>
+    </defs>
+    <use href="#folded-sheet" y="32" opacity=".65"/>
+    <use href="#folded-sheet" y="16" opacity=".85"/>
+    <use href="#folded-sheet"/>
   {% when 'commitment' %}
-    <g transform="translate(72 47) rotate(-15) scale(1 .6)" stroke-width="1.2">
-      <ellipse id="orbit" rx="60" ry="29"/>
-      {% for i in (1..21) %}
-      <use href="#orbit" transform="rotate({{ i | times: 8.182 }})"/>
+    <g transform="translate(90 56) rotate(-14) scale(1 .52)">
+      <ellipse id="orbit" rx="73" ry="34"/>
+      {% for i in (1..27) %}
+      <use href="#orbit" transform="rotate({{ i | times: 6.429 }})"/>
       {% endfor %}
+      <circle r="54" stroke-dasharray="3 6"/>
+    </g>
+    <path d="M26 92 154 20" stroke-width=".85" stroke-dasharray="2 3"/>
+    <g fill="var(--plate)" stroke-width="1.7">
+      <circle cx="46" cy="81" r="3.2"/><circle cx="90" cy="56" r="3.2"/><circle cx="134" cy="31" r="3.2"/>
     </g>
   {% endcase %}
 </svg>
