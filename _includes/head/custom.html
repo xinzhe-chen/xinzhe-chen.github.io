@@ -131,16 +131,6 @@
     border-bottom-color: var(--nav-link-active-color);
   }
 
-  .masthead__menu-item--comment > a,
-  .masthead__menu-item--comment > a:hover,
-  .masthead__menu-item--comment > a:focus-visible,
-  .masthead__menu-item--comment.selected > a,
-  .masthead__menu-item--comment.selected > a:hover {
-    color: var(--nav-link-active-color);
-    font-weight: 700;
-    border-bottom-color: var(--nav-link-active-color);
-  }
-
   .greedy-nav .visible-links {
     position: relative;
     padding-right: 3rem;
@@ -542,7 +532,7 @@
     const contentRoot = document.querySelector(".page__content");
     if (!contentRoot || reducedMotion || !("IntersectionObserver" in window)) return;
 
-    const revealCandidates = Array.from(contentRoot.querySelectorAll(':scope > h2, :scope > p, .document-link, .publication-card, .homepage-list > li, .comment-intro, .comment-panel')).filter((el) => {
+    const revealCandidates = Array.from(contentRoot.querySelectorAll(':scope > h2, :scope > p, .document-link, .publication-card, .homepage-list > li')).filter((el) => {
       if (!(el instanceof HTMLElement)) return false;
       if (!el.offsetParent && el !== document.activeElement) return false;
       const tag = el.tagName;

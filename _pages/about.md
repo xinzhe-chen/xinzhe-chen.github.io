@@ -7,6 +7,7 @@ page_class: homepage
 redirect_from:
   - /about/
   - /about.html
+  - /comment/
 ---
 
 <section id="about-me" class="profile-intro" aria-labelledby="profile-name" tabindex="-1">
