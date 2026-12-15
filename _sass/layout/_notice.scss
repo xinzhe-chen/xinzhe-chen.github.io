@@ -1,0 +1,8 @@
+.page-intro { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+.page-intro h1 { margin: 0 0 18px; color: var(--ink); font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.1; }
+.page-intro > p { margin: 0 0 24px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+@media (max-width: 600px) {
+  .page-intro { margin-bottom: 24px; padding-bottom: 20px; }
+  .page-intro h1 { margin-bottom: 20px; }
+  .page-intro > p { margin-bottom: 20px; }
+}

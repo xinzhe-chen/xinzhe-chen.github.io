@@ -1,4 +1,4 @@
-/* Shared page frame for the profile, comments and missing-page notice. */
+/* Shared page frame for the profile and missing-page notice. */
 :root {
   color-scheme: light;
   --paper: #fcfcfa;
@@ -105,7 +105,7 @@ a:hover, summary:hover, button:hover { color: var(--accent-hover); }
   &:focus { transform: none; }
 }
 
-main > section, .comment-intro, .masthead__inner-wrap, .profile-footer {
+main > section, .masthead__inner-wrap, .profile-footer {
   width: calc(100% - 2 * var(--gutter));
   max-width: var(--content-width);
   margin: 0 auto;
